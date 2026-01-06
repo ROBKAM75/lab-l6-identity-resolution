@@ -1,0 +1,20 @@
+{
+  "name": "lab-l6",
+  "version": "1.0.0",
+  "description": "Lab L-6: Implementing Identity Resolution on BSV blockchain",
+  "main": "index.js",
+  "scripts": {
+    "start": "node node_modules/@bsv/lars/dist/index.js"
+  },
+  "keywords": [
+    "bsv",
+    "blockchain",
+    "identity",
+    "resolution"
+  ],
+  "author": "Rob",
+  "license": "ISC",
+  "dependencies": {
+    "@bsv/lars": "^1.2.1"
+  }
+}

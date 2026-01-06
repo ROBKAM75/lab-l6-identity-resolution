@@ -1,0 +1,18 @@
+{
+  "apps": [
+    {
+      "name": "frontend",
+      "port": 5173,
+      "location": "./frontend",
+      "command": "npm run dev -- --host 0.0.0.0"
+    }
+  ],
+  "configs": [
+    {
+      "name": "Local LARS",
+      "network": "testnet",
+      "provider": "LARS",
+      "run": []
+    }
+  ]
+}
