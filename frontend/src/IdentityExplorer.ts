@@ -41,14 +41,16 @@ export async function searchIdentities(searchTerm: string): Promise<DisplayableI
     // - Handle optional fields using ?. and .filter(Boolean) to exclude undefined/null
     // - Use .some() to check if any field includes lowercaseTerm
     // - Maintain deduplication by identityKey in the unique array
-    const filtered = results.filter(res => {
-      const matchableFields = [
-        res.name?.toLowerCase(),
-        
-      ].filter(Boolean)
-      
-      return matchableFields.some(field => field.includes(lowercaseTerm))
-    })
+const filtered = results.filter(res => {
+  const name = res.name?.toLowerCase()
+  if (!name) return false
+  
+  // ONLY include identities where name is email-formatted (contains @)
+  const isEmail = name.includes('@')
+  
+  // Match search term AND must be an email
+  return isEmail && name.includes(lowercaseTerm)
+})
 
     const unique = Array.from(
       new Map(filtered.map(r => [r.identityKey, r])).values()
